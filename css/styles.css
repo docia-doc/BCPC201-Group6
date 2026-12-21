@@ -1,0 +1,74 @@
+/* Lab 3 step 1: box-sizing, brand variables and base typography (Listing 3.6) */
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --brand: #8B2E16;
+  --accent: #E8A317;
+  --ink: #1D1D1D;
+  --paper: #FFFDF8;
+  --radius: 0.5rem;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+h1, h2, h3 { color: var(--brand); line-height: 1.2; }
+h1 { font-size: 1.75rem; margin: 0; }
+
+/* Lab 3 step 3: fluid images and a centred container (Listing 3.8) */
+img { max-width: 100%; height: auto; display: block; }
+.container { width: min(100% - 2rem, 70rem); margin-inline: auto; }
+
+/* Base (mobile): header items stacked */
+.site-header { display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem 0; }
+
+/* Lab 3 step 2: Flexbox navigation that wraps on narrow phones (Listing 3.7) */
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+nav a { display: inline-block; padding: 0.5rem 0; color: var(--brand); font-weight: 600; }
+
+/* Lab 3 step 2: Grid of cards, as many 16rem columns as will fit (Listing 3.7) */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.25rem;
+}
+.card {
+  background: #fff;
+  border: 1px solid #E6E0D4;
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+footer { padding: 1.5rem 0; border-top: 1px solid #E6E0D4; margin-top: 2rem; }
+
+/* Lab 3 step 4: visible focus and skip link (Listing 3.9) */
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 3px;
+}
+.skip-link { position: absolute; left: -999px; }
+.skip-link:focus { left: 1rem; top: 1rem; background: #fff; padding: 0.5rem 1rem; }
+
+/* Respect users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Lab 3 step 3: one min-width media query, from 48rem (about 768px) and up */
+@media (min-width: 48rem) {
+  .site-header { flex-direction: row; justify-content: space-between; align-items: center; }
+  h1 { font-size: 2.5rem; }
+}
