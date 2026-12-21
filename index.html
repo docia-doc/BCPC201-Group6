@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Viewport tag: phones use the real device width, not a 980px desktop -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abena Foods Ltd. | Home-style meals in Madina, Accra</title>
+  <meta name="description" content="Fresh jollof, waakye and packed lunches for offices in Accra. Order on WhatsApp.">
+  <!-- Lab 3 step 1: one external stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Lab 3 step 4: skip link is the first element in the body -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header container">
+    <h1>Abena Foods Ltd.</h1>
+    <!-- Lab 3 step 2: Flexbox navigation -->
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#main">Home</a></li>
+        <li><a href="#offers">Menu and offers</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#contact">Order on WhatsApp</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+    <section>
+      <h2>Home-style meals in Madina, Accra</h2>
+      <p>Fresh jollof, waakye and packed lunches for offices in Accra.</p>
+      <!-- Lab 3 step 3: fluid image rule in CSS (max-width:100%; height:auto) -->
+      <img src="img/dish.svg" alt="Placeholder illustration of a plate of jollof rice" width="640" height="320">
+    </section>
+
+    <section id="offers">
+      <h2>Today's offers</h2>
+      <!-- Lab 3 step 2: Grid of cards -->
+      <div class="menu-grid">
+        <article class="card">
+          <h3>Jollof and chicken</h3>
+          <p>A full plate for lunch. GH¢40</p>
+        </article>
+        <article class="card">
+          <h3>Waakye special</h3>
+          <p>With egg, fish and gari. GH¢35</p>
+        </article>
+        <article class="card">
+          <h3>Office packed lunch</h3>
+          <p>Order for 10 or more people. GH¢30 each</p>
+        </article>
+        <article class="card">
+          <h3>Fried yam and pepper</h3>
+          <p>A quick snack. GH¢20</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="container">
+    <p>&copy; 2026 Abena Foods Ltd. Madina, Accra. These details are placeholders for a class demo.</p>
+  </footer>
+</body>
+</html>
